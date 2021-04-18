@@ -47,6 +47,7 @@ The set of operators and their precedence is similar to C-style languages.
 | `()`      | left          | function application |
 | `.`       | left          | function composition |
 | `-`       | right         | unary negation |
+| `**`      | right         | exponentiation |
 | `*` `/` `%`  | left          | multiplicative |
 | `+` `-`   | left          | additive |
 | `==` `!=` `<=` `>=` `<` `>` | left          | equality/comparison |
