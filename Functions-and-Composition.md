@@ -37,3 +37,15 @@ Question-mark syntax gives more control over which arguments are applied. the `?
     >> f = (lam x m b: m*x + b)(2, ?);       // partial application is still right-most
     >> f(10, 3);
     23
+
+Arguments can also be applied using a keyword list. Unlike Python, there is no distinction between keyword parameters and normal parameters. Every parameter can be applied using either its name or its position in the parameter list. However, both methods of referencing parameters cannot be used together in the same argument list. Referring to parameters by name can also be used to "re-apply" parameters in a partially-applied function closure.
+
+    >> affine = lam x m b:j m*x + b;
+    >> f = affine(m=2, x=10);
+    >> f;
+    lam b x=10 m=2 -> *
+    >> f(m=5);
+    lam b x=10 m=5 -> *
+    >> affine(10, m=2, b=3);                 // WRONG! Cannot mix keyword and positional parameter referencing.
+    Error
+    
