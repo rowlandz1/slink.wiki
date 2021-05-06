@@ -30,3 +30,9 @@ Lists can be indexed and sliced similar to indexing and slicing in Python.
     [5, 7, 9, 11]
     >> mylist[:5]                        // truncate
     [1, 3, 5, 7, 9]
+
+When applied to functions, indexing and slicing operations are saved and applied to the output of the function.
+
+    >> f = map(op+(1))[:3];
+    >> [10, 11, 13, 16, 20].f;
+    [11, 12, 14]
