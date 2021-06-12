@@ -4,49 +4,50 @@ Currently, Slink is implemented as a basic REPL interpreter similar to Python's 
 
 ## Values
 
-A value in Slink can be a `number`, `matrix`, `boolean`, `list`, `tuple` or `function`. Numbers and booleans generally work as expected in other languages
+A value in Slink can be a number, matrix, boolean, string, list, tuple or function. Numbers and booleans generally work as expected in other languages
 
     >> true && false;
-    false
-    >> 1.1 + 2.2 == 3.3;
-    true
+    false :: Bool
+    >> 1.2 + 4 * 7;
+    29.20 :: Num
 
-Matrices are 2D arrays of `number` values. Addition and subtraction of matrices is performed element-wise, while the `*` operator performs matrix multiplication.
+Matrices are 2D arrays of number values.
 
     >> f = {1 2}                          // literal matrix value
            {3 4};
     >> f.inv;                             // call the "inv" function on f
     { -2.0  1.0 }
     {  1.5 -0.5 }
+     :: Matrix
 
-Lists and tuples are both linear collections of other values, for details about the difference between the two, refer their respective sections.
+A list is a linear collection of a single type of value. A tuple is a linear collection of values of possibly different types.
 
-    >> [1, 3, true] + [false, 4];         // lists are denoted with square brackets
-    [1, 3, true, false, 4]
-    >> (1, 2, 3);                         // tuples are denoted with parentheses
-    (1, 2, 3)
+    >> [1, 2, 3].push(4);                 // list
+    [ 1, 2, 3, 4 ] :: [Num]
+    >> (1, "Hello");                      // a tuples
+    (1, 'Hello') :: (Num, String)
 
 Literal function values are denoted with the `lam` keyword, and function application is similar to C or Python.
 
     >> f = lam x y: 2*x + y;
     >> f;
-    lam x y -> *
+    lam x y -> * :: (Num, Num) -> Num
     >> f(10, 3);
-    23
+    23 :: Num
 
-Most of Slink's operators are represented as functions with the special name `op` followed by the operator.
+Most of Slink's operators are also represented as functions with the special name `op` followed by the operator. This is so that operators can be treated as functions.
 
     >> op*(7, 4);
-    28
+    28 :: Num
 
 ## Operators and Precedence
 The set of operators and their precedence is similar to C-style languages.
 
 | Operators | Associativity | Description |
 |:---------:|:--------------|:------------|
-| `()`      | left          | function application |
-| `.`       | left          | function composition |
-| `-`       | right         | unary negation |
+| `()` `[]` | left          | function application/indexing |
+| `.` `$`   | left          | function composition |
+| `-` `!`   | right         | unary operators |
 | `**`      | right         | exponentiation |
 | `*` `/` `%`  | left          | multiplicative |
 | `+` `-`   | left          | additive |
