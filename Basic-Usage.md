@@ -7,9 +7,9 @@ Currently, Slink is implemented as a basic REPL interpreter similar to Python's 
 A value in Slink can be a number, matrix, boolean, string, list, tuple or function. Numbers and booleans generally work as expected in other languages
 
     >> true && false;
-    false :: Bool
+    false: Bool
     >> 1.2 + 4 * 7;
-    29.20 :: Num
+    29.20: Num
 
 Matrices are 2D arrays of number values.
 
@@ -18,20 +18,20 @@ Matrices are 2D arrays of number values.
     >> f.inv;                             // call the "inv" function on f
     { -2.0  1.0 }
     {  1.5 -0.5 }
-     :: Matrix
+    : Mat
 
 A list is a linear collection of a single type of value. A tuple is a linear collection of values of possibly different types.
 
     >> [1, 2, 3].push(4);                 // list
-    [ 1, 2, 3, 4 ] :: [Num]
-    >> (1, "Hello");                      // a tuples
-    (1, 'Hello') :: (Num, String)
+    [ 1, 2, 3, 4 ]: List[Num]
+    >> (1, "Hello");                      // tuple
+    (1, 'Hello'): (Num, String)
 
 Literal function values are denoted with the `lam` keyword, and function application is similar to C or Python.
 
-    >> f = lam x y: 2*x + y;
+    >> f = lam (x, y) => 2*x + y;
     >> f;
-    lam x y -> * :: (Num, Num) -> Num
+    lam (x, y) => *: (Num, Num) -> Num
     >> f(10, 3);
     23 :: Num
 

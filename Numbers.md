@@ -9,11 +9,11 @@ In general, if the output of an operation is a number, then the subtype of that 
 
 The presence of a decimal distinguishes between `int` and `float` values. Imaginary values are written using an `i` suffix. Note that to the parser, a complex value is nothing but a real value added to (or subtracted from) an imaginary value.
 
-    >> 3 + 3;            // integers
-    6
-    >> 4.2 + 4.8;        // floats
-    10.0
-    >> (1+1i)*(1+1i)     // int-complex values
-    0+2i
-    >> 0.5 + 7i + 0.5i   // float-complex values
-    0.5+7.5i
+    >> 3 + 3;             // integers
+    6: Num
+    >> 4.2 + 4.8;         // floats
+    10.0: Num
+    >> (1+1i)*(1+1i);     // int-complex values
+    0+2i: Num
+    >> 0.5 + 7i + 0.5i;   // float-complex values
+    0.5+7.5i: Num
