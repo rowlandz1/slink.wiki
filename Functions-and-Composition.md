@@ -1,11 +1,38 @@
-Being a functional language, Slink makes defining and using functions as versatile as possible. Literal function values are introduced with the `lam` keyword, and the `=>` token indicates the begining of the function body. The parameters and return type can be annotated with a type, but type annotation is mostly optional.
+Being a functional language, Slink makes defining and using functions as versatile as possible. Literal function values are introduced with the `lam` keyword, and the `=>` token indicates the begining of the function body. The parameters and return value can be annotated with a type, but type annotation is mostly optional.
 
     >> lam (x, y) => {x, -y}{y, x};
     lam (x, y) => *: (Num, Num) -> Mat
     >> lam (x, y): Bool => x;
     lam (x, y) => *: (Bool, A) -> Bool
-    >> lam (xs: List[Num]) => xs.push(4);
-    lam (xs) => *: (List[Num]) -> List[Num]
+    >> lam (xs: List<Num>) => xs.push(4);
+    lam (xs) => *: (List<Num>) -> List<Num>
+
+Type annotations can be generic when a _type variable list_ is given between `<` `>`.
+
+    >> f = lam<A,B>(pair: (A, A), f: (A) -> B) =>
+         pair $ lam (x, y) => (f(x), f(y));
+    lam (pair, f) => *: ((A, A), (A) -> B) -> (B, B)
+    >> f((2, 3), op+(1));
+    (3, 4): (Num, Num)
+
+A function with a single parameter and no type annotations can be written using special shorthand syntax:
+
+    >> x => 2*x + 1;
+    lam (x) => *: (Num) -> Num
+
+Functions can also be defined and called with zero arguments which offers basic support for lazy evaluation.
+
+    >> one = lam () => 10 - 9;
+    >> one;
+    lam () => *: () -> Num
+    >> one();
+    1: Num
+    >> add = lam (x, y) => lam () => x() + y();
+    >> two = add(one, one);
+    >> two;
+    lam () => *: () -> Num
+    >> two();
+    2: Num
 
 Two function composition operators `.` and `$` as well as partial application make manipulating functions concise.
 

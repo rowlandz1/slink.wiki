@@ -23,9 +23,9 @@ Matrices are 2D arrays of number values.
 A list is a linear collection of a single type of value. A tuple is a linear collection of values of possibly different types.
 
     >> [1, 2, 3].push(4);                 // list
-    [ 1, 2, 3, 4 ]: List[Num]
+    [ 1, 2, 3, 4 ]: List<Num>
     >> (1, "Hello");                      // tuple
-    (1, 'Hello'): (Num, String)
+    (1, 'Hello'): (Num, Str)
 
 Literal function values are denoted with the `lam` keyword, and function application is similar to C or Python.
 
@@ -38,7 +38,7 @@ Literal function values are denoted with the `lam` keyword, and function applica
 Most of Slink's operators are also represented as functions with the special name `op` followed by the operator. This is so that operators can be treated as functions.
 
     >> op*(7, 4);
-    28 :: Num
+    28: Num
 
 ## Operators and Precedence
 The set of operators and their precedence is similar to C-style languages.
