@@ -16,24 +16,27 @@ Matrices are 2D arrays of number values.
     >> f = {1 2}                          // literal matrix value
            {3 4};
     >> f.inv;                             // call the "inv" function on f
-    { -2.0  1.0 }
-    {  1.5 -0.5 }
-    : Mat
+    {-2.00  1.00}
+    { 1.50 -0.50}: Mat
 
 A list is a linear collection of a single type of value. A tuple is a linear collection of values of possibly different types.
 
     >> [1, 2, 3].push(4);                 // list
     [ 1, 2, 3, 4 ]: List<Num>
     >> (1, "Hello");                      // tuple
-    (1, 'Hello'): (Num, Str)
+    (1, "Hello"): (Num, Str)
 
 Literal function values are denoted with the `lam` keyword, and function application is similar to C or Python.
 
     >> f = lam (x, y) => 2*x + y;
     >> f;
-    lam (x, y) => *: (Num, Num) -> Num
+    lam (x, y) => *:
+        (Num, Num) -> Num
+        (Num, Mat) -> Mat
+        (Mat, Mat) -> Mat
+        (Mat, Num) -> Mat
     >> f(10, 3);
-    23 :: Num
+    23: Num
 
 Most of Slink's operators are also represented as functions with the special name `op` followed by the operator. This is so that operators can be treated as functions.
 

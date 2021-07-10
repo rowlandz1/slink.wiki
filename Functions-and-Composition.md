@@ -18,7 +18,9 @@ Type annotations can be generic when a _type variable list_ is given between `<`
 A function with a single parameter and no type annotations can be written using special shorthand syntax:
 
     >> x => 2*x + 1;
-    lam (x) => *: (Num) -> Num
+    lam (x) => *:
+        (Num) -> Num
+        (Mat) -> Mat
 
 Functions can also be defined and called with zero arguments which offers basic support for lazy evaluation.
 
@@ -43,7 +45,9 @@ Functions can be partially applied. But unlike other languages, the supplied arg
     >> affine = lam (x, m, b) => m*x + b;
     >> myline = affine(2, 3);                  // 2x + 3
     >> myline;
-    lam (x, m=2, b=3) => *: (Num) -> Num
+    lam (x, m=2, b=3) => *:
+        (Num) -> Num
+        (Mat) -> Mat
     >> myline(10);
     23: Num
     >> dec = op-(1);
@@ -74,20 +78,23 @@ Arguments can also be applied using a keyword list. Unlike Python, there is no d
 
 The expression `f.g` denotes the function that first applies the function `f` followed by the function `g`. Note that the order of the operands is the reverse of the corresponding math notation and the dot operator in Haskell.
 
-    >> f = (lam (x) => x+1).(lam (x) => x*2);
+    >> f = (x => x+1).(x => x*2);
     >> f(10);
     22: Num
 
 If the first operand to the dot operator is a non-function value, it is treated as a function that accepts zero arguments. In other words, the first operand is applied to the second operand (which must be a function). Be careful not to misapply this understanding to function values.
 
     >> {1 2}{3 4}.inv.transpose;
-    { -1.0    0 }
-    {  2.5  0.5 }
-    : Mat
+    {-1.0    0}
+    { 2.5  0.5}: Mat
     >> applyTo10 = lam (f) => f(10);
-    >> (lam (x) => x+1).applyTo10;       // WRONG! not 11
-    TypeError: cannot unify types Num and ((Num) -> C
-    >> applyTo10(lam (x) => x+1);        // Correct
+    >> (x => x+1).applyTo10;             // WRONG! not 11
+    Type checking error: untypable expression
+
+       1 | (x => x+1).applyTo10;
+         |  ~~~~~~~~~~~~~~~~~~~
+
+    >> applyTo10(x => x+1);              // Correct
     11: Num
 
 ## The `$` operator
@@ -95,11 +102,11 @@ If the first operand to the dot operator is a non-function value, it is treated 
 The `.` operator only works when the right-hand function accepts exactly one parameter. The `$` operator allows a tuple of values to be unpacked into the parameters of the right-hand function.
 
     >> fib = lam (a, b) => (b, a + b);
-    >> (1, 1)$fib$fib$fib;
+    >> (1, 1) $ fib $ fib $ fib;
     (3, 5): (Num, Num)
 
-    >> twice = lam (x) => (x, x);
-    >> double = twice$op+;
+    >> twice = x => (x, x);
+    >> double = twice $ op+;
     >> 15.double;
     30: Num
 
